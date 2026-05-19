@@ -1,0 +1,176 @@
+body{
+    margin:0;
+    font-family:Arial;
+    background:#020b2d;
+    color:white;
+}
+
+.dashboard{
+    min-height:100vh;
+    background:linear-gradient(to right,#020b2d,#15154f);
+}
+
+.navbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:20px 40px;
+    background:#08112f;
+}
+
+.logoSection{
+    display:flex;
+    align-items:center;
+    gap:15px;
+}
+
+.logo{
+    width:60px;
+}
+
+.logoutBtn{
+    background:linear-gradient(90deg,#3b82f6,#a855f7);
+    border:none;
+    color:white;
+    padding:14px 24px;
+    border-radius:12px;
+    font-size:18px;
+    cursor:pointer;
+}
+
+.formCard{
+    padding:30px;
+}
+
+.grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:20px;
+}
+
+input,
+textarea{
+    width:100%;
+    padding:18px;
+    margin-top:15px;
+    border-radius:12px;
+    border:1px solid #333;
+    background:black;
+    color:white;
+    font-size:18px;
+}
+
+.analyzeBtn,
+.submitBtn,
+.resolveBtn,
+.deleteBtn,
+.chatBtn{
+    width:100%;
+    margin-top:15px;
+    padding:18px;
+    border:none;
+    border-radius:12px;
+    color:white;
+    font-size:20px;
+    cursor:pointer;
+}
+
+.analyzeBtn,
+.submitBtn,
+.resolveBtn,
+.chatBtn{
+    background:linear-gradient(90deg,#2563eb,#a855f7);
+}
+
+.deleteBtn{
+    background:red;
+}
+
+.analysisBox{
+    margin-top:20px;
+    padding:20px;
+    background:#172554;
+    border-radius:12px;
+}
+
+.complaintsSection{
+    padding:30px;
+}
+
+.complaintCard{
+    background:#1e293b;
+    padding:25px;
+    border-radius:16px;
+    margin-top:20px;
+}
+
+.complaintCard h2{
+    color:#60a5fa;
+}
+
+.chatbot{
+    position:fixed;
+    right:20px;
+    bottom:20px;
+    width:320px;
+    background:#0f172a;
+    border-radius:20px;
+    padding:15px;
+    box-shadow:0 0 20px rgba(0,0,0,0.5);
+}
+
+.chatHeader{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.closeBtn{
+    background:red;
+    border:none;
+    color:white;
+    width:40px;
+    height:40px;
+    border-radius:50%;
+    font-size:20px;
+    cursor:pointer;
+}
+
+.chatMessages{
+    margin-top:15px;
+    max-height:300px;
+    overflow-y:auto;
+}
+
+.message{
+    background:#020617;
+    padding:12px;
+    border-radius:10px;
+    margin-top:10px;
+}
+
+.openChat{
+    position:fixed;
+    right:20px;
+    bottom:20px;
+    width:70px;
+    height:70px;
+    border:none;
+    border-radius:50%;
+    font-size:30px;
+    cursor:pointer;
+    background:linear-gradient(90deg,#2563eb,#a855f7);
+}
+
+@media(max-width:768px){
+
+    .grid{
+        grid-template-columns:1fr;
+    }
+
+    .chatbot{
+        width:90%;
+        right:5%;
+    }
+
+}
