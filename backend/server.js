@@ -1,31 +1,23 @@
 import express from "express";
-import dotenv from "dotenv";
+import mongoose from "mongoose";
 import cors from "cors";
-
-import connectDB from "./config/db.js";
+import dotenv from "dotenv";
 
 import complaintRoutes from "./routes/complaintRoutes.js";
-import authRoutes from "./routes/authRoutes.js";
-import aiRoutes from "./routes/aiRoutes.js";
 
 dotenv.config();
 
 const app = express();
 
-connectDB();
-
 app.use(cors());
 app.use(express.json());
 
-app.get("/", (req, res) => {
-  res.send("AI Smart Complaint API Running");
-});
+mongoose
+  .connect(process.env.MONGO_URI)
+  .then(() => console.log("MongoDB Connected"))
+  .catch((err) => console.log(err));
 
 app.use("/api/complaints", complaintRoutes);
-
-app.use("/api/auth", authRoutes);
-
-app.use("/api/ai", aiRoutes);
 
 const PORT = process.env.PORT || 5000;
 

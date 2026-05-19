@@ -1,20 +1,79 @@
-const express = require("express");
+import express from "express";
+import Complaint from "../models/complaint.js";
 
 const router = express.Router();
 
-const {
-  createComplaint,
-  getComplaints,
-  updateComplaintStatus,
-  deleteComplaint,
-} = require("../controllers/complaintController");
+// GET ALL COMPLAINTS
+router.get("/", async (req, res) => {
+  try {
+    const complaints = await Complaint.find().sort({
+      createdAt: -1,
+    });
 
-router.post("/", createComplaint);
+    res.json(complaints);
+  } catch (error) {
+    res.status(500).json({
+      message: error.message,
+    });
+  }
+});
 
-router.get("/", getComplaints);
+// CREATE COMPLAINT
+router.post("/", async (req, res) => {
+  try {
+    const complaint = new Complaint(req.body);
 
-router.put("/:id", updateComplaintStatus);
+    const savedComplaint =
+      await complaint.save();
 
-router.delete("/:id", deleteComplaint);
+    res.status(201).json(savedComplaint);
+  } catch (error) {
+    res.status(500).json({
+      message: error.message,
+    });
+  }
+});
 
-module.exports = router;
+// MARK RESOLVED
+router.put("/:id", async (req, res) => {
+  try {
+    const updatedComplaint =
+      await Complaint.findByIdAndUpdate(
+        req.params.id,
+        {
+          status: "Resolved",
+        },
+        {
+          new: true,
+        }
+      );
+
+    res.json(updatedComplaint);
+  } catch (error) {
+    console.log(error);
+
+    res.status(500).json({
+      message: error.message,
+    });
+  }
+});
+
+// DELETE
+router.delete("/:id", async (req, res) => {
+  try {
+    await Complaint.findByIdAndDelete(
+      req.params.id
+    );
+
+    res.json({
+      message:
+        "Complaint deleted successfully",
+    });
+  } catch (error) {
+    res.status(500).json({
+      message: error.message,
+    });
+  }
+});
+
+export default router;

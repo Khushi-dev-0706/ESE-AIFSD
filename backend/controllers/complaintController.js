@@ -1,94 +1,81 @@
-import Complaint from "../models/Complaint.js";
+const Complaint = require("../models/complaint");
 
-export const addComplaint = async (req, res) => {
+const getComplaints = async (req, res) => {
   try {
-    const complaint = await Complaint.create(req.body);
-
-    res.status(201).json({
-      message: "Complaint added successfully",
-      complaint,
+    const complaints = await Complaint.find().sort({
+      createdAt: -1,
     });
+
+    res.json(complaints);
   } catch (error) {
+    console.log(error);
+
     res.status(500).json({
-      message: error.message,
+      message: "Error fetching complaints",
     });
   }
 };
 
-export const getComplaints = async (req, res) => {
+const addComplaint = async (req, res) => {
   try {
-    const complaints = await Complaint.find().sort({ createdAt: -1 });
+    console.log(req.body);
 
-    res.status(200).json(complaints);
+    const complaint = await Complaint.create(
+      req.body
+    );
+
+    res.status(201).json(complaint);
   } catch (error) {
+    console.log(error);
+
     res.status(500).json({
-      message: error.message,
+      message: "Error submitting complaint",
     });
   }
 };
 
-export const updateComplaintStatus = async (req, res) => {
+const updateComplaint = async (req, res) => {
   try {
-    const complaint = await Complaint.findById(req.params.id);
+    const complaint =
+      await Complaint.findByIdAndUpdate(
+        req.params.id,
+        req.body,
+        {
+          new: true,
+        }
+      );
 
-    if (!complaint) {
-      return res.status(404).json({
-        message: "Complaint not found",
-      });
-    }
-
-    complaint.status = req.body.status || complaint.status;
-
-    await complaint.save();
-
-    res.status(200).json({
-      message: "Status updated",
-      complaint,
-    });
+    res.json(complaint);
   } catch (error) {
+    console.log(error);
+
     res.status(500).json({
-      message: error.message,
+      message: "Update failed",
     });
   }
 };
 
-export const deleteComplaint = async (req, res) => {
+const deleteComplaint = async (req, res) => {
   try {
-    const complaint = await Complaint.findById(req.params.id);
+    await Complaint.findByIdAndDelete(
+      req.params.id
+    );
 
-    if (!complaint) {
-      return res.status(404).json({
-        message: "Complaint not found",
-      });
-    }
-
-    await complaint.deleteOne();
-
-    res.status(200).json({
-      message: "Complaint deleted",
+    res.json({
+      message: "Deleted successfully",
     });
   } catch (error) {
+    console.log(error);
+
     res.status(500).json({
-      message: error.message,
+      message: "Delete failed",
     });
   }
 };
 
-export const searchComplaintByLocation = async (req, res) => {
-  try {
-    const { location } = req.query;
-
-    const complaints = await Complaint.find({
-      location: {
-        $regex: location,
-        $options: "i",
-      },
-    });
-
-    res.status(200).json(complaints);
-  } catch (error) {
-    res.status(500).json({
-      message: error.message,
-    });
-  }
+module.exports = {
+  getComplaints,
+  addComplaint,
+  updateComplaint,
+  deleteComplaint,
 };
